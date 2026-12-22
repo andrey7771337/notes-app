@@ -12,6 +12,7 @@ class Program
             Console.WriteLine("1. Добавить заметку");
             Console.WriteLine("2. Просмотреть заметки");
             Console.WriteLine("3. Удалить заметку");
+            Console.WriteLine("4. Поиск заметок");
             Console.WriteLine("0. Выход");
             Console.Write("Выберите действие: ");
             var choice = Console.ReadLine();
@@ -22,6 +23,8 @@ class Program
                 ViewNotes();
             else if (choice == "3")
                 DeleteNote();
+            else if (choice == "4")
+                SearchNotes(); // ОШИБКА: метода нет
             else if (choice == "0")
                 return;
         }
