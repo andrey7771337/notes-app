@@ -11,6 +11,7 @@ class Program
         {
             Console.WriteLine("1. Добавить заметку");
             Console.WriteLine("2. Просмотреть заметки");
+            Console.WriteLine("3. Удалить заметку");
             Console.WriteLine("4. Поиск заметок");
             Console.WriteLine("0. Выход");
             Console.Write("Выберите действие: ");
@@ -20,6 +21,8 @@ class Program
                 AddNote();
             else if (choice == "2")
                 ViewNotes();
+            else if (choice == "3")
+                DeleteNote();
             else if (choice == "4")
                 SearchNotes();
             else if (choice == "0")
@@ -49,6 +52,25 @@ class Program
         for (int i = 0; i < notes.Count; i++)
         {
             Console.WriteLine($"{i + 1}. {notes[i]}");
+        }
+    }
+
+    static void DeleteNote()
+    {
+        if (notes.Count == 0)
+        {
+            Console.WriteLine("Заметок нет.");
+            return;
+        }
+        Console.Write("Введите номер заметки для удаления: ");
+        if (int.TryParse(Console.ReadLine(), out int index) && index >= 1 && index <= notes.Count)
+        {
+            notes.RemoveAt(index - 1);
+            Console.WriteLine("Заметка удалена.");
+        }
+        else
+        {
+            Console.WriteLine("Неверный номер.");
         }
     }
 
